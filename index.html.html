@@ -1,0 +1,639 @@
+
+
+> Not: PDF’in son sayfasındaki Yahudilere yönelik aşağılayıcı/ayrımcı görseli siteye eklemedim. Siteyi daha saygılı, akademik ve temiz bir tasarımla hazırladım.
+
+---
+
+## 1. `index.html` Dosyası
+
+Aşağıdaki kodu kopyala ve bilgisayarında `index.html` olarak kaydet:
+
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hristiyanlık ve Yahudilik</title>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --dark: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.72)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #e5e7eb;
+      margin-bottom: 30px;
+    }
+
+    .author {
+      display: inline-block;
+      padding: 10px 18px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      margin-bottom: 28px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: white;
+      background: var(--primary);
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .btn.secondary {
+      background: var(--secondary);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .nav-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav strong {
+      color: var(--dark);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    section {
+      margin-bottom: 70px;
+    }
+
+    .section-title {
+      margin-bottom: 25px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark);
+      margin-top: 6px;
+    }
+
+    .intro {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      padding: 32px;
+      border-radius: 24px;
+      margin-bottom: 35px;
+      box-shadow: 0 18px 45px rgba(37, 99, 235, 0.22);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.11);
+    }
+
+    .card h3 {
+      color: var(--dark);
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    ul {
+      margin-left: 18px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 22px;
+      border-radius: 16px;
+      margin-top: 25px;
+    }
+
+    .summary-box {
+      background: var(--dark);
+      color: white;
+      padding: 32px;
+      border-radius: 24px;
+      margin-top: 30px;
+    }
+
+    .summary-box ul {
+      color: #e5e7eb;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #d1d5db;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 40px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 750px) {
+      nav .nav-inner {
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      .intro {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="hero">
+      <div class="author">Hazırlayan: Nuri Can Yıldırım</div>
+      <h1>Hristiyanlık ve Yahudilik</h1>
+      <p>İbadet şekilleri, kutsal günler ve önemli bayramlar üzerine kısa ve düzenli bir çalışma.</p>
+      <div class="btns">
+        <a class="btn" href="#hristiyanlik">Hristiyanlık</a>
+        <a class="btn secondary" href="#yahudilik">Yahudilik</a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <strong>Hristiyanlık ve Yahudilik</strong>
+      <div>
+        <a href="#hristiyanlik">Hristiyanlık</a>
+        <a href="#yahudilik">Yahudilik</a>
+        <a href="#sonuc">Sonuç</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="hristiyanlik">
+      <div class="section-title">
+        <span>Bölüm 1</span>
+        <h2>Hristiyanlık</h2>
+      </div>
+
+      <div class="intro">
+        <p>
+          Hristiyanlıkta ibadet; Tanrı’ya yönelmek, dua etmek, şükretmek ve dini görevleri yerine getirmek amacıyla yapılır.
+          İbadetler bireysel ya da toplu şekilde gerçekleştirilebilir.
+        </p>
+      </div>
+
+      <div class="section-title">
+        <span>İbadet Şekilleri</span>
+        <h2>Hristiyanlıkta İbadet</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Dua</h3>
+          <p>
+            Dua, Hristiyanlıkta en yaygın ibadet şeklidir. İnsanlar Tanrı’ya isteklerini iletmek,
+            teşekkür etmek ve bağışlanma dilemek için dua ederler. Dua bireysel olarak evde yapılabileceği gibi
+            kilisede topluca da yapılabilir.
+          </p>
+          <div class="highlight">
+            En bilinen dua: <strong>Rabbin Duası</strong> yani Pater Noster / Göklerdeki Babamız.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Kilisede İbadet</h3>
+          <p>
+            Hristiyanlar haftalık ibadetlerini genellikle Pazar günü kilisede yaparlar.
+            Çünkü Hz. İsa’nın dirildiğine inanılan gün Pazar’dır.
+          </p>
+          <ul>
+            <li>Dua edilir.</li>
+            <li>İncil okunur.</li>
+            <li>Vaaz verilir.</li>
+            <li>İlahi söylenir.</li>
+            <li>Toplu ibadet yapılır.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Vaftiz</h3>
+          <p>
+            Vaftiz, kişinin Hristiyanlığa giriş törenidir. Su ile yapılır.
+            Vaftiz edilen kişinin günahlarından arındığına inanılır.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Ekmek-Şarap Ayini</h3>
+          <p>
+            Komünyon olarak da bilinir. Hz. İsa’nın son akşam yemeğini anmak için yapılır.
+            Ekmek ve şarap kutsal kabul edilir; İsa’nın bedenini ve kanını simgeler.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Oruç ve Tövbe</h3>
+          <p>
+            Bazı mezheplerde belirli dönemlerde oruç tutulur. Özellikle Paskalya öncesi dönemde
+            nefsi terbiye etmek amacıyla oruç ve tövbe edilir.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:55px;">
+        <span>Bayramlar</span>
+        <h2>Hristiyanlıkta Bayramlar</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Noel</h3>
+          <p>
+            25 Aralık’ta kutlanır. Hz. İsa’nın doğumu anılır.
+            Hristiyan dünyasının en önemli bayramlarından biridir.
+            Aile ziyaretleri, hediyeler ve süslemeler yapılır.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Paskalya</h3>
+          <p>
+            Hz. İsa’nın çarmıha gerildikten sonra dirildiğine inanılan gündür.
+            Hristiyanlığın en kutsal bayramıdır. Tarihi her yıl değişebilir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Kutsal Cuma</h3>
+          <p>
+            Hz. İsa’nın çarmıha gerildiği gün olarak kabul edilir.
+            Hüzün ve ibadet günü olarak geçirilir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Yortular</h3>
+          <p>
+            Azizleri anmak veya dini olayları kutlamak için yapılan özel günlerdir.
+          </p>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Hristiyanlık Kısa Özet</h3>
+        <ul>
+          <li>İbadet yeri: Kilise</li>
+          <li>Kutsal gün: Pazar</li>
+          <li>Temel ibadetler: Dua, vaftiz, ayin, komünyon</li>
+          <li>Önemli bayramlar: Noel, Paskalya, Kutsal Cuma</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="yahudilik">
+      <div class="section-title">
+        <span>Bölüm 2</span>
+        <h2>Yahudilik</h2>
+      </div>
+
+      <div class="intro">
+        <p>
+          Yahudilik, tek tanrı inancına dayanan en eski semavi dinlerden biridir.
+          Yahudilikte ibadet, Tanrı’ya bağlılığı göstermek, O’nun emirlerini yerine getirmek
+          ve toplumsal birlik sağlamak amacı taşır.
+        </p>
+      </div>
+
+      <div class="section-title">
+        <span>İbadet</span>
+        <h2>Yahudilikte İbadet</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Günlük İbadetler</h3>
+          <p>Yahudiler günde üç vakit dua ederler:</p>
+          <ul>
+            <li>Sabah duası: Şahrit</li>
+            <li>Öğle duası: Minha</li>
+            <li>Akşam duası: Maariv</li>
+          </ul>
+          <p>
+            Dualar sırasında erkekler başlarını örter, bazıları dua şalı yani Tallit kullanır.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Sinagogda İbadet</h3>
+          <p>Yahudilerin ibadet ettikleri yere Sinagog denir. Sinagoglarda:</p>
+          <ul>
+            <li>Tevrat okunur.</li>
+            <li>Dualar edilir.</li>
+            <li>Dini eğitim verilir.</li>
+            <li>Toplumsal toplantılar yapılır.</li>
+          </ul>
+          <p>Sinagoglarda hahamlar dini rehberlik yapar.</p>
+        </div>
+
+        <div class="card">
+          <h3>Şabat İbadeti</h3>
+          <p>
+            Yahudilikte en önemli haftalık ibadet günü Şabattır.
+            Şabat, cuma günü güneş battıktan sonra başlar, cumartesi akşamına kadar sürer.
+          </p>
+          <ul>
+            <li>Çalışmak yasaktır.</li>
+            <li>Dinlenilir.</li>
+            <li>Ailece yemek yenir.</li>
+            <li>Dua edilir.</li>
+            <li>Sinagoga gidilir.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Oruç</h3>
+          <p>
+            Bazı kutsal günlerde oruç tutulur. En önemlisi Yom Kippur orucudur.
+            Bu günde insanlar günahları için tövbe eder.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:55px;">
+        <span>Bayramlar</span>
+        <h2>Yahudilikte Bayramlar</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Pesah</h3>
+          <p>
+            Hamursuz Bayramı olarak da bilinir. Yahudilerin Hz. Musa önderliğinde Mısır’dan kurtuluşunu
+            anmak için kutlanır. 8 gün sürer. Mayalı ekmek yenmez, hamursuz ekmek yenir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Şavuot</h3>
+          <p>
+            Tevrat’ın Hz. Musa’ya verilişini anmak için kutlanır.
+            Hasat bayramı olarak da bilinir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Sukot</h3>
+          <p>
+            Çardak Bayramı olarak da bilinir. Yahudilerin çölde geçirdiği günleri anmak için kutlanır.
+            Geçici çadırlarda veya süslenmiş çardaklarda vakit geçirilir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Roş Aşana</h3>
+          <p>
+            Yahudi yeni yılıdır. İnsanlar yeni yıl için dua eder ve kendilerini sorgular.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Yom Kippur</h3>
+          <p>
+            Kefaret Günü olarak bilinir. En kutsal gündür.
+            Oruç tutulur ve günahlardan arınmak için dua edilir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Hanuka</h3>
+          <p>
+            Işık Bayramı olarak bilinir. Sekiz gün sürer.
+            Her gün şamdanın bir mumu yakılır.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Purim</h3>
+          <p>
+            Yahudilerin düşmanlarından kurtuluşunu anmak için kutlanır.
+            Sevinçli bir bayramdır.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sonuc">
+      <div class="section-title">
+        <span>Sonuç</span>
+        <h2>Genel Değerlendirme</h2>
+      </div>
+
+      <div class="two-column">
+        <div class="card">
+          <h3>Hristiyanlıkta Genel Değerlendirme</h3>
+          <p>
+            Hristiyanlıkta ibadetler; dua, kilise ayinleri, vaftiz ve komünyon gibi uygulamalardan oluşur.
+            Bayramlar ise Hz. İsa’nın doğumu, ölümü ve dirilişi gibi önemli olaylara dayanır.
+            Bu ibadet ve bayramlar Hristiyan toplumlarında birlik ve beraberliği güçlendirir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Yahudilikte Genel Değerlendirme</h3>
+          <p>
+            Yahudilikte ibadet; dua etmek, Şabat gününü kutsal saymak, sinagoga gitmek
+            ve dini kurallara uymaktır. Bayramlar ise Yahudi tarihindeki önemli olayları hatırlatır
+            ve toplumsal dayanışmayı güçlendirir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Hristiyanlık ve Yahudilik</strong></p>
+    <p>Hazırlayan: Nuri Can Yıldırım</p>
+  </footer>
+
+</body>
+</html>
+```
+
+---
+
+## 2. Siteyi Herkese Açık Yapma
+
+En kolay yöntem: **Netlify Drop**
+
+1. Bilgisayarında bir klasör aç.
+2. İçine yukarıdaki `index.html` dosyasını koy.
+3. Şu siteye gir:  
+   **https://app.netlify.com/drop**
+4. Klasörü sürükleyip bırak.
+5. Netlify sana herkese açık bir link verecek.
+
+Örnek link şöyle olur:
+
+```text
+https://senin-siten.netlify.app
+```
+
+Bu linki herkes açabilir.
+
+---
+
+## Alternatif: GitHub Pages ile Yayınlama
+
+1. GitHub hesabına gir.
+2. Yeni repository oluştur.
+3. `index.html` dosyasını yükle.
+4. Repository ayarlarından **Pages** bölümüne gir.
+5. Branch olarak `main` seç.
+6. Kaydet.
+7. Birkaç dakika sonra siten yayına girer.
+
+Link genelde şöyle olur:
+
+```text
+https://kullaniciadin.github.io/proje-adi/
+```
+
+---
+
